@@ -96,6 +96,9 @@ public class AudioPlayer extends JFrame {
 	
 	public AudioPlayer()
 	throws UnsupportedAudioFileException, IOException {
+		Dimension screenSize=Toolkit.getDefaultToolkit().getScreenSize();
+		double screenWidth=screenSize.getWidth();
+		double screenHeight=screenSize.getHeight();
 		lastDir=prefs.get("lastDir", "%userprofile%/Music");
 		System.out.println(lastDir);
 		
@@ -103,7 +106,7 @@ public class AudioPlayer extends JFrame {
 		
 		setTitle("φbAudioPlayer");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 640, 480);
+		setBounds((int) (screenWidth/2-panelWidth/2), (int) (screenHeight/2-panelHeight/2), panelWidth, panelHeight);
 		setMinimumSize(new Dimension(590, 160));
 		JPanel contentPane=new JPanel();
 		setContentPane(contentPane);
